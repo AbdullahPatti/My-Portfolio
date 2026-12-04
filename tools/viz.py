@@ -166,6 +166,54 @@ svg("tax", "Versions of Pakistani tax law from 2019 to 2024 with 2022 pulled out
 <text x="318" y="340" font-size="11.5" fill="{G4}">as the law stood on 30 June 2022</text>
 <text x="318" y="356" class="m" font-size="9.5" fill="{MUTE}">pgvector + full-text · RRF</text>''')
 
+# ---------------- Diligence ----------------
+def spark(x, y, w, h, seed, color, up=True):
+    r = random.Random(seed)
+    v, pts = 0.5, []
+    for i in range(24):
+        v = min(.95, max(.05, v + (r.random() - (.42 if up else .58)) * .18))
+        pts.append(f"{x + i * w / 23:.1f},{y + h - v * h:.1f}")
+    return f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+
+def ticker(x, y, sym, name, px, chg, seed, up):
+    c = "#2E9E5B" if up else RED
+    return (f'<g transform="translate({x} {y})" filter="url(#dl-sh)"><rect width="172" height="74" rx="16" fill="{WHITE}"/>'
+            f'<text x="14" y="24" class="m" font-size="11" font-weight="700" fill="{G1}">{sym}</text>'
+            f'<text x="14" y="38" font-size="9.5" fill="{MUTE}">{name}</text>'
+            f'<text x="158" y="24" text-anchor="end" class="m" font-size="9.5" fill="{G4}">{px}</text>'
+            f'{spark(14, 46, 144, 20, seed, c, up)}</g>')
+
+svg("diligence", "A question about two Pakistan Stock Exchange companies fetched in parallel, every figure fact-checked against PSX data, a calculator step paused for human approval, and a Gemini to Groq to rule-based fallback chain", f'''
+{SHADOW("dl-sh")}
+<defs><marker id="dl-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="{G4}"/></marker></defs>
+<rect width="640" height="400" fill="{CLOUD}"/>
+<g filter="url(#dl-sh)"><rect x="32" y="28" width="300" height="58" rx="22" fill="{G1}"/></g>
+<text x="52" y="52" class="m" font-size="9.5" fill="{SUN}" letter-spacing="1">ASK DILIGENCE</text>
+<text x="52" y="72" font-size="13.5" font-weight="600" fill="{WHITE}">Compare ENGRO and LUCK on P/E</text>
+<text x="32" y="118" class="m" font-size="9.5" fill="{G4}" letter-spacing="1">PARALLEL FETCH · 656 LISTINGS</text>
+{ticker(32, 130, "ENGRO", "Engro Corp.", "price · EPS", "", 7, True)}
+{ticker(32, 216, "LUCK", "Lucky Cement", "price · EPS", "", 11, False)}
+<path d="M210 167c30 0 34 34 62 40M210 253c30 0 34-34 62-40" stroke="{G4}" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+<g filter="url(#dl-sh)"><rect x="276" y="186" width="118" height="48" rx="24" fill="{SUN}"/></g>
+<text x="335" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="{G1}">Fact-check</text>
+<text x="335" y="222" text-anchor="middle" class="m" font-size="9" fill="{G1}">vs PSX data</text>
+<path d="M398 210h22" stroke="{G4}" stroke-width="1.6" marker-end="url(#dl-ar)"/>
+<g filter="url(#dl-sh)"><rect x="428" y="110" width="180" height="214" rx="22" fill="{WHITE}"/></g>
+<text x="446" y="136" class="m" font-size="9.5" fill="{MUTE}" letter-spacing="1">ANSWER · CITED</text>
+<path d="M446 160l4 4 8-8" stroke="#2E9E5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="466" y="156" width="70" height="8" rx="4" fill="#E3E5E9"/><text x="590" y="164" text-anchor="end" class="m" font-size="9" fill="{MUTE}">PSX ✓</text><path d="M446 182l4 4 8-8" stroke="#2E9E5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="466" y="178" width="84" height="8" rx="4" fill="#E3E5E9"/><text x="590" y="186" text-anchor="end" class="m" font-size="9" fill="{MUTE}">PSX ✓</text><path d="M446 204l4 4 8-8" stroke="#2E9E5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="466" y="200" width="60" height="8" rx="4" fill="#E3E5E9"/><text x="590" y="208" text-anchor="end" class="m" font-size="9" fill="{MUTE}">PSX ✓</text><rect x="446" y="224" width="144" height="40" rx="12" fill="{CLOUD}" stroke="#DADDE2" stroke-dasharray="4 3"/>
+<text x="458" y="241" class="m" font-size="9" fill="{G4}">calc_pe() · paused</text>
+<text x="458" y="256" font-size="10.5" font-weight="600" fill="{G1}">Approve calculation?</text>
+<rect x="446" y="278" width="96" height="28" rx="14" fill="{G1}"/>
+<path d="M458 292l4 4 8-8" stroke="{SUN}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="476" y="296" class="m" font-size="10" font-weight="700" fill="{SUN}">8/8 CHECKS</text>
+<text x="32" y="336" class="m" font-size="9.5" fill="{G4}" letter-spacing="1">FALLBACKS · 0 FAILED QUESTIONS</text>
+<g font-size="11.5" font-weight="600">
+<rect x="32" y="348" width="88" height="30" rx="15" fill="{G1}"/><text x="76" y="367" text-anchor="middle" fill="{WHITE}">Gemini</text>
+<rect x="144" y="348" width="80" height="30" rx="15" fill="{WHITE}" stroke="#DADDE2"/><text x="184" y="367" text-anchor="middle" fill="{G1}">Groq</text>
+<rect x="248" y="348" width="104" height="30" rx="15" fill="{WHITE}" stroke="#DADDE2"/><text x="300" y="367" text-anchor="middle" fill="{G1}">Rule-based</text>
+</g>
+<path d="M122 363h16" stroke="{G4}" stroke-width="1.6" marker-end="url(#dl-ar)"/><path d="M226 363h16" stroke="{G4}" stroke-width="1.6" marker-end="url(#dl-ar)"/>''')
+
 # ---------------- WhisperBench ----------------
 segs = ["ur"] * 12 + ["en"] * 8 + ["ur"] * 6 + ["en"] * 10 + ["ur"] * 12
 cols = [("#D9DBDF" if s == "ur" else SUN) for s in segs]

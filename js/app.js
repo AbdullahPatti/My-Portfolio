@@ -75,6 +75,20 @@
   window.addEventListener('load', fit);
   fit();
 
+  // Demo videos: nothing loads or plays until asked; then it plays with sound.
+  document.querySelectorAll('.has-video').forEach(function (fig) {
+    var v = fig.querySelector('video');
+    function close() { v.pause(); fig.classList.remove('is-playing'); }
+    fig.querySelector('.play').addEventListener('click', function () {
+      document.querySelectorAll('.has-video.is-playing video').forEach(function (o) { o.pause(); o.parentNode.classList.remove('is-playing'); });
+      fig.classList.add('is-playing');
+      v.muted = false;
+      v.play();
+    });
+    fig.querySelector('.vclose').addEventListener('click', close);
+    v.addEventListener('ended', close);
+  });
+
   // Contact form via Formspree, without leaving the page.
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
