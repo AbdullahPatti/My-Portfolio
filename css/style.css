@@ -509,3 +509,25 @@ b, strong.k { background: none; padding: 0; }
 .widget--sun, .widgets a.widget--sun { background: linear-gradient(160deg, #FFF4CF, #FFE7A1); border-color: #FFE08A; }
 .widgets a.widget--sun:hover { background: linear-gradient(160deg, #FFF0BD, #FFDF85); }
 .widget--sun small { color: var(--sun-ink); }
+
+/* ===== v4: fully mature — yellow only as small accents and primary actions ===== */
+.lead b, .work .one b { background: none; }
+.widget--sun, .widgets a.widget--sun { background: var(--glass); border-color: var(--glass-line); }
+.widgets a.widget--sun:hover { background: #fff; }
+.widget--sun small { color: var(--ink-3); }
+.badge { background: var(--graphite); color: var(--sun); }
+.work__meta .pill { background: transparent; color: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(30,32,36,.18); }
+.work__meta .pill--dark { background: var(--graphite); color: #fff; box-shadow: none; }
+.acts li:nth-child(even) .act-ic { background: var(--graphite); color: var(--sun); }
+.act-ic { background: var(--cloud); color: var(--graphite); box-shadow: inset 0 0 0 1px var(--line); }
+.acts li:nth-child(even) .act-ic { background: var(--cloud); color: var(--graphite); }
+.award { background: var(--cloud); border: 1px solid var(--line); }
+.award svg { stroke: var(--graphite); }
+.award--dark { background: var(--graphite); border-color: var(--graphite); }
+.bul li::before { background: var(--graphite); box-shadow: none; width: 5px; height: 5px; top: .72em; left: 4px; }
+.course .c-ai, .course .c-core, .course .c-sw, .course .c-sys { --t: var(--white); --b: var(--line); }
+.course .c-ai { --k: var(--sun); } .course .c-core { --k: var(--graphite); } .course .c-sw { --k: var(--sun-ink); } .course .c-sys { --k: #A5AAB3; }
+.link:hover { background: var(--graphite); color: #fff; }
+.link:hover img { filter: invert(1) grayscale(1) brightness(2); }
+.more summary { background: var(--sun); border-color: var(--sun); box-shadow: 0 8px 18px -10px rgba(138,95,0,.6); }
+.more summary:hover { background: #FFD24F; box-shadow: 0 12px 22px -10px rgba(138,95,0,.6); }

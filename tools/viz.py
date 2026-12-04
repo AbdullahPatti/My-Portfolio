@@ -130,89 +130,122 @@ svg("nabz", "An Android phone running Nabz Scribe offline, transcribing an Urdu,
 </g>''')
 
 # ---------------- TaxChronos ----------------
-years = [2019, 2020, 2021, 2022, 2023, 2024]
-cards = []
-for i, yr in enumerate(years):
-    y = 34 + i * 46
-    hot = yr == 2022
-    dx = 26 if hot else 0
-    fill = SUN if hot else WHITE
-    cards.append(f'<g transform="translate({32 + dx} {y})"><rect width="196" height="38" rx="12" fill="{fill}" stroke="{"none" if hot else "#E3E5E9"}"/>'
-                 f'<text x="14" y="16" class="m" font-size="9" fill="{G1 if hot else MUTE}">ITO 2001 · v{yr}</text>'
-                 f'<text x="14" y="30" font-size="11.5" font-weight="600" fill="{G1}">As of 30 June {yr}</text></g>')
-svg("tax", "Versions of Pakistani tax law from 2019 to 2024 with 2022 pulled out, an Urdu question, and a LangGraph retrieve, grade, rewrite loop", f'''
+def tl(x, y, s, size=12, fill=None, weight=None, cls=None):
+    w = f' font-weight="{weight}"' if weight else ''
+    c = f' class="{cls}"' if cls else ''
+    return f'<text x="{x}" y="{y}"{c} font-size="{size}"{w} fill="{fill or G1}">{s}</text>'
+
+years = [2002, 2006, 2010, 2014, 2018, 2022, 2026]
+axis = "".join(f'<line x1="{20 + i * 30}" y1="82" x2="{20 + i * 30}" y2="88" stroke="{G4}"/><text x="{20 + i * 30}" y="102" text-anchor="middle" class="m" font-size="8" fill="{MUTE}">{yr}</text>' for i, yr in enumerate(years))
+svg("tax", "The TaxChronos app answering a Roman Urdu question about freelancer tax with cited sections, the source Section 154A, and a timeline of the rate as it changed", f'''
 {SHADOW("tx-sh")}
-<rect width="640" height="400" fill="{CLOUD}"/>
-{"".join(cards)}
-<text x="32" y="330" class="m" font-size="10" fill="{G4}" letter-spacing="1">12 STATUTES · 840 PAST VERSIONS</text>
-<path d="M254 191c24 0 22-40 54-60" stroke="{G4}" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
-<g filter="url(#tx-sh)"><rect x="300" y="30" width="308" height="62" rx="22" fill="{G1}"/>
-{ur(314, 34, 280, 54, "۲۰۲۲ میں تنخواہ پر ٹیکس کی شرح کیا تھی؟", 16, WHITE)}</g>
-<defs><marker id="tx-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="{G4}"/></marker></defs>
-<g font-size="12" font-weight="600">
-<rect x="318" y="128" width="104" height="36" rx="18" fill="{WHITE}" stroke="#DADDE2"/><text x="370" y="151" text-anchor="middle" fill="{G1}">Retrieve</text>
-<rect x="494" y="128" width="96" height="36" rx="18" fill="{G1}"/><text x="542" y="151" text-anchor="middle" fill="{WHITE}">Grade</text>
-<rect x="406" y="206" width="104" height="36" rx="18" fill="{WHITE}" stroke="#DADDE2"/><text x="458" y="229" text-anchor="middle" fill="{G1}">Rewrite</text>
+<rect width="640" height="400" fill="{G1}"/>
+<g transform="translate(28 30)">
+  <rect width="348" height="340" rx="22" fill="{WHITE}"/>
+  <circle cx="24" cy="26" r="5" fill="{SUN}"/>{tl(36, 31, "TaxChronos", 15, cls="s")}
+  <rect x="196" y="13" width="136" height="24" rx="12" fill="{CLOUD}" stroke="#E3E5E9"/>
+  <text x="264" y="29" text-anchor="middle" class="m" font-size="9.5" fill="{G1}">LAW AS OF · 30 JUN 2026</text>
+  <line x1="0" y1="50" x2="348" y2="50" stroke="#ECEEF1"/>
+  <rect x="98" y="64" width="234" height="32" rx="16" fill="{SUNSOFT}"/>
+  {tl(114, 85, "freelancer ki income pe tax kitna hai?", 12, weight=600)}
+  <text x="16" y="118" class="m" font-size="8.5" fill="{MUTE}" letter-spacing=".5">ROUTE → RETRIEVE → GRADE → GENERATE</text>
+  {tl(16, 144, "Agar freelancer PSEB ke saath registered ho", 12.5)}
+  {tl(16, 163, "aur IT services export kar raha ho, toh", 12.5)}
+  {tl(16, 182, "proceeds par tax rate", 12.5)}<text x="148" y="182" font-size="12.5" font-weight="700" fill="{G1}">0.25%</text>{tl(190, 182, "hai.", 12.5)}
+  <circle cx="226" cy="178" r="7" fill="{G1}"/><text x="226" y="181.5" text-anchor="middle" font-size="9" font-weight="700" fill="{SUN}">1</text>
+  {tl(16, 201, "Kisi bhi doosray case mein rate", 12.5)}<text x="200" y="201" font-size="12.5" font-weight="700" fill="{G1}">1%</text>{tl(224, 201, "hai.", 12.5)}
+  <circle cx="259" cy="197" r="7" fill="{G1}"/><text x="259" y="200.5" text-anchor="middle" font-size="9" font-weight="700" fill="{SUN}">2</text>
+  <line x1="16" y1="222" x2="332" y2="222" stroke="#ECEEF1"/>
+  <text x="16" y="242" class="m" font-size="9" fill="{MUTE}" letter-spacing="1">SOURCES</text>
+  <rect x="16" y="252" width="316" height="30" rx="10" fill="{CLOUD}"/>
+  <circle cx="32" cy="267" r="7" fill="{G1}"/><text x="32" y="270.5" text-anchor="middle" font-size="9" font-weight="700" fill="{SUN}">1</text>
+  {tl(46, 271, "Section 154A: Export of Services", 11.5, weight=600)}<text x="320" y="271" text-anchor="end" class="m" font-size="9" fill="{MUTE}">ITO 2001 · p. 395</text>
+  <rect x="16" y="288" width="316" height="30" rx="10" fill="{CLOUD}"/>
+  <circle cx="32" cy="303" r="7" fill="{G1}"/><text x="32" y="306.5" text-anchor="middle" font-size="9" font-weight="700" fill="{SUN}">2</text>
+  {tl(46, 307, "First Schedule, Part III, Division IVA", 11.5, weight=600)}<text x="320" y="307" text-anchor="end" class="m" font-size="9" fill="{MUTE}">p. 566</text>
 </g>
-<path d="M426 146h62" stroke="{G4}" stroke-width="1.6" marker-end="url(#tx-ar)"/>
-<path d="M542 168c0 30-12 54-26 54" stroke="{G4}" stroke-width="1.6" fill="none" marker-end="url(#tx-ar)"/>
-<path d="M402 224c-34 0-40-30-38-54" stroke="{G4}" stroke-width="1.6" fill="none" marker-end="url(#tx-ar)"/>
-<text x="560" y="194" class="m" font-size="9.5" fill="{MUTE}">weak?</text>
-<path d="M590 146c26 0 20 120-8 146" stroke="{SUN}" stroke-width="2.4" fill="none" marker-end="url(#tx-ar)"/>
-<text x="604" y="226" class="m" font-size="9.5" fill="{G4}" transform="rotate(90 604 226)">relevant</text>
-<g filter="url(#tx-sh)"><rect x="300" y="274" width="270" height="92" rx="20" fill="{WHITE}"/></g>
-<text x="318" y="298" class="m" font-size="9.5" fill="{MUTE}" letter-spacing="1">CITED ANSWER · TAX YEAR 2022</text>
-<text x="318" y="322" font-size="13" font-weight="600" fill="{G1}">Sec. 149, ITO 2001 — salary slabs</text>
-<text x="318" y="340" font-size="11.5" fill="{G4}">as the law stood on 30 June 2022</text>
-<text x="318" y="356" class="m" font-size="9.5" fill="{MUTE}">pgvector + full-text · RRF</text>''')
+<g transform="translate(392 30)">
+  <rect width="220" height="166" rx="22" fill="{G2}" stroke="{G3}"/>
+  <text x="18" y="30" class="m" font-size="9.5" fill="{SUN}" letter-spacing="1">SOURCE 1 · SECTION 154A</text>
+  <text x="18" y="58" class="s" font-size="21" fill="{WHITE}">Export of Services</text>
+  <rect x="18" y="74" width="3" height="50" rx="1.5" fill="{SUN}"/>
+  <text x="30" y="84" font-size="10.5" fill="#C9CCD2">Every authorized dealer in foreign</text>
+  <text x="30" y="100" font-size="10.5" fill="#C9CCD2">exchange shall, at the time of</text>
+  <text x="30" y="116" font-size="10.5" fill="#C9CCD2">realization of foreign exchange…</text>
+  <text x="18" y="148" class="m" font-size="9" fill="{MUTE}">Inserted by the Finance Act, 2021</text>
+</g>
+<g transform="translate(392 210)">
+  <rect width="220" height="160" rx="22" fill="{G2}" stroke="{G3}"/>
+  <text x="18" y="30" class="m" font-size="9.5" fill="{MUTE}" letter-spacing="1">TIME-AWARE · 840 OLD VERSIONS</text>
+  <g transform="translate(0 -26)">
+    <line x1="20" y1="85" x2="200" y2="85" stroke="{G4}" stroke-width="1.5"/>{axis}
+    <circle cx="20" cy="85" r="5" fill="{G4}"/><circle cx="173" cy="85" r="5" fill="{G4}"/><circle cx="200" cy="85" r="6" fill="{SUN}"/>
+  </g>
+  <text x="18" y="112" font-size="11.5" fill="{MUTE}" text-decoration="line-through">1% of proceeds</text>
+  <text x="202" y="112" text-anchor="end" class="m" font-size="9" fill="{MUTE}">until Jul 2022</text>
+  <text x="18" y="138" font-size="12.5" font-weight="600" fill="{WHITE}">0.25% for PSEB</text>
+  <rect x="148" y="125" width="54" height="18" rx="9" fill="{SUN}"/><text x="175" y="138" text-anchor="middle" class="m" font-size="8.5" font-weight="700" fill="{G1}">IN FORCE</text>
+</g>''')
 
 # ---------------- Diligence ----------------
-def spark(x, y, w, h, seed, color, up=True):
-    r = random.Random(seed)
-    v, pts = 0.5, []
-    for i in range(24):
-        v = min(.95, max(.05, v + (r.random() - (.42 if up else .58)) * .18))
-        pts.append(f"{x + i * w / 23:.1f},{y + h - v * h:.1f}")
-    return f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
-
-def ticker(x, y, sym, name, px, chg, seed, up):
-    c = "#2E9E5B" if up else RED
-    return (f'<g transform="translate({x} {y})" filter="url(#dl-sh)"><rect width="172" height="74" rx="16" fill="{WHITE}"/>'
-            f'<text x="14" y="24" class="m" font-size="11" font-weight="700" fill="{G1}">{sym}</text>'
-            f'<text x="14" y="38" font-size="9.5" fill="{MUTE}">{name}</text>'
-            f'<text x="158" y="24" text-anchor="end" class="m" font-size="9.5" fill="{G4}">{px}</text>'
-            f'{spark(14, 46, 144, 20, seed, c, up)}</g>')
-
-svg("diligence", "A question about two Pakistan Stock Exchange companies fetched in parallel, every figure fact-checked against PSX data, a calculator step paused for human approval, and a Gemini to Groq to rule-based fallback chain", f'''
+r = random.Random(21)
+v, pts = 0.45, []
+for i in range(40):
+    v = min(.92, max(.12, v + (r.random() - .44) * .14))
+    pts.append((20 + i * 8.6, 64 - v * 56))
+line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+area = f"20,64 {line} {pts[-1][0]:.1f},64"
+svg("diligence", "The Diligence web app answering whether ENGRO is a good dividend stock with a PSX price chart and checked figures, a dividend calculator card, and a Gemini to Groq to rules fallback card", f'''
 {SHADOW("dl-sh")}
-<defs><marker id="dl-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="{G4}"/></marker></defs>
 <rect width="640" height="400" fill="{CLOUD}"/>
-<g filter="url(#dl-sh)"><rect x="32" y="28" width="300" height="58" rx="22" fill="{G1}"/></g>
-<text x="52" y="52" class="m" font-size="9.5" fill="{SUN}" letter-spacing="1">ASK DILIGENCE</text>
-<text x="52" y="72" font-size="13.5" font-weight="600" fill="{WHITE}">Compare ENGRO and LUCK on P/E</text>
-<text x="32" y="118" class="m" font-size="9.5" fill="{G4}" letter-spacing="1">PARALLEL FETCH · 656 LISTINGS</text>
-{ticker(32, 130, "ENGRO", "Engro Corp.", "price · EPS", "", 7, True)}
-{ticker(32, 216, "LUCK", "Lucky Cement", "price · EPS", "", 11, False)}
-<path d="M210 167c30 0 34 34 62 40M210 253c30 0 34-34 62-40" stroke="{G4}" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
-<g filter="url(#dl-sh)"><rect x="276" y="186" width="118" height="48" rx="24" fill="{SUN}"/></g>
-<text x="335" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="{G1}">Fact-check</text>
-<text x="335" y="222" text-anchor="middle" class="m" font-size="9" fill="{G1}">vs PSX data</text>
-<path d="M398 210h22" stroke="{G4}" stroke-width="1.6" marker-end="url(#dl-ar)"/>
-<g filter="url(#dl-sh)"><rect x="428" y="110" width="180" height="214" rx="22" fill="{WHITE}"/></g>
-<text x="446" y="136" class="m" font-size="9.5" fill="{MUTE}" letter-spacing="1">ANSWER · CITED</text>
-<path d="M446 160l4 4 8-8" stroke="#2E9E5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="466" y="156" width="70" height="8" rx="4" fill="#E3E5E9"/><text x="590" y="164" text-anchor="end" class="m" font-size="9" fill="{MUTE}">PSX ✓</text><path d="M446 182l4 4 8-8" stroke="#2E9E5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="466" y="178" width="84" height="8" rx="4" fill="#E3E5E9"/><text x="590" y="186" text-anchor="end" class="m" font-size="9" fill="{MUTE}">PSX ✓</text><path d="M446 204l4 4 8-8" stroke="#2E9E5B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="466" y="200" width="60" height="8" rx="4" fill="#E3E5E9"/><text x="590" y="208" text-anchor="end" class="m" font-size="9" fill="{MUTE}">PSX ✓</text><rect x="446" y="224" width="144" height="40" rx="12" fill="{CLOUD}" stroke="#DADDE2" stroke-dasharray="4 3"/>
-<text x="458" y="241" class="m" font-size="9" fill="{G4}">calc_pe() · paused</text>
-<text x="458" y="256" font-size="10.5" font-weight="600" fill="{G1}">Approve calculation?</text>
-<rect x="446" y="278" width="96" height="28" rx="14" fill="{G1}"/>
-<path d="M458 292l4 4 8-8" stroke="{SUN}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="476" y="296" class="m" font-size="10" font-weight="700" fill="{SUN}">8/8 CHECKS</text>
-<text x="32" y="336" class="m" font-size="9.5" fill="{G4}" letter-spacing="1">FALLBACKS · 0 FAILED QUESTIONS</text>
-<g font-size="11.5" font-weight="600">
-<rect x="32" y="348" width="88" height="30" rx="15" fill="{G1}"/><text x="76" y="367" text-anchor="middle" fill="{WHITE}">Gemini</text>
-<rect x="144" y="348" width="80" height="30" rx="15" fill="{WHITE}" stroke="#DADDE2"/><text x="184" y="367" text-anchor="middle" fill="{G1}">Groq</text>
-<rect x="248" y="348" width="104" height="30" rx="15" fill="{WHITE}" stroke="#DADDE2"/><text x="300" y="367" text-anchor="middle" fill="{G1}">Rule-based</text>
+<g transform="translate(24 26)" filter="url(#dl-sh)">
+  <rect width="404" height="348" rx="16" fill="{WHITE}"/>
+  <path d="M0 16a16 16 0 0 1 16-16h372a16 16 0 0 1 16 16v14H0z" fill="#ECEEF1"/>
+  <circle cx="16" cy="15" r="4" fill="{RED}"/><circle cx="29" cy="15" r="4" fill="{SUN}"/><circle cx="42" cy="15" r="4" fill="#34C759"/>
+  <rect x="120" y="7" width="164" height="16" rx="8" fill="{WHITE}"/><text x="202" y="18.5" text-anchor="middle" class="m" font-size="8.5" fill="{MUTE}">diligence-amber.vercel.app</text>
+  <text x="18" y="56" class="s" font-size="19" font-weight="700" fill="{G1}">Diligence</text><circle cx="112" cy="54" r="3.5" fill="{RED}"/>
+  <g font-size="10.5" fill="{G4}"><text x="210" y="54">Research</text><text x="264" y="54">Markets</text><text x="314" y="54">Compare</text></g>
+  <rect x="362" y="42" width="26" height="16" rx="8" fill="{G1}"/>
+  <line x1="0" y1="70" x2="404" y2="70" stroke="#ECEEF1"/>
+  <rect x="152" y="82" width="236" height="30" rx="15" fill="{G1}"/>
+  <text x="166" y="101" font-size="11.5" font-weight="600" fill="{WHITE}">Is ENGRO a good dividend stock?</text>
+  <g class="m" font-size="8.5" fill="{G4}">
+    <rect x="18" y="124" width="54" height="18" rx="9" fill="{CLOUD}"/><text x="45" y="136" text-anchor="middle">PLAN ✓</text>
+    <rect x="78" y="124" width="76" height="18" rx="9" fill="{CLOUD}"/><text x="116" y="136" text-anchor="middle">RESEARCH ✓</text>
+    <rect x="160" y="124" width="76" height="18" rx="9" fill="{CLOUD}"/><text x="198" y="136" text-anchor="middle">CALCULATE ✓</text>
+    <rect x="242" y="124" width="82" height="18" rx="9" fill="{SUNSOFT}"/><text x="283" y="136" text-anchor="middle" fill="{G1}">FACT-CHECK ✓</text>
+  </g>
+  <text x="18" y="168" font-size="13" font-weight="700" fill="{G1}">ENGRO</text><text x="66" y="168" font-size="11" fill="{MUTE}">Engro Corporation · PSX</text>
+  <g transform="translate(0 176)">
+    <defs><linearGradient id="dl-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SUN}" stop-opacity=".35"/><stop offset="1" stop-color="{SUN}" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="{area}" fill="url(#dl-a)"/><polyline points="{line}" fill="none" stroke="{G1}" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="388" y="12" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">1Y</text>
+  </g>
+  <rect x="18" y="254" width="300" height="7" rx="3.5" fill="#E6E8EC"/><rect x="18" y="268" width="250" height="7" rx="3.5" fill="#E6E8EC"/>
+  <rect x="18" y="290" width="368" height="40" rx="12" fill="#E9F8EE"/>
+  <path d="M32 310l4 4 8-8" stroke="#1F9D55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="308" font-size="11.5" font-weight="600" fill="#167A42">Every figure checked against PSX data</text>
+  <text x="52" y="322" class="m" font-size="8.5" fill="#3F8F60">PRICE HISTORY · PAYOUTS · RESULTS</text>
 </g>
-<path d="M122 363h16" stroke="{G4}" stroke-width="1.6" marker-end="url(#dl-ar)"/><path d="M226 363h16" stroke="{G4}" stroke-width="1.6" marker-end="url(#dl-ar)"/>''')
+<g transform="translate(400 46) rotate(2)" filter="url(#dl-sh)">
+  <rect width="216" height="156" rx="20" fill="{G1}"/>
+  <text x="18" y="30" class="m" font-size="9.5" fill="{SUN}" letter-spacing="1">DIVIDEND CALCULATOR</text>
+  <text x="18" y="74" class="s" font-size="34" fill="{WHITE}">Rs 9,219</text>
+  <text x="18" y="94" font-size="11" fill="#B9BDC4">a year, from 173 shares</text>
+  <line x1="18" y1="110" x2="198" y2="110" stroke="{G3}"/>
+  <text x="18" y="132" class="m" font-size="9.5" fill="{MUTE}">calc_dividend_income()</text>
+  <rect x="150" y="120" width="48" height="18" rx="9" fill="{SUN}"/><text x="174" y="132.5" text-anchor="middle" class="m" font-size="8.5" font-weight="700" fill="{G1}">EXACT</text>
+</g>
+<g transform="translate(420 226)" filter="url(#dl-sh)">
+  <rect width="196" height="148" rx="20" fill="{WHITE}"/>
+  <text x="18" y="28" class="m" font-size="9.5" fill="{MUTE}" letter-spacing="1">BUILT TO STAY UP</text>
+  <rect x="14" y="40" width="168" height="28" rx="10" fill="{CLOUD}"/>
+  <text x="26" y="58" font-size="11.5" font-weight="600" fill="{MUTE}" text-decoration="line-through">Gemini</text><text x="170" y="58" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">down, skipped</text>
+  <rect x="14" y="74" width="168" height="28" rx="10" fill="{SUN}"/>
+  <text x="26" y="92" font-size="11.5" font-weight="700" fill="{G1}">Groq</text><text x="170" y="92" text-anchor="end" class="m" font-size="8.5" fill="{G1}">answering</text>
+  <rect x="14" y="108" width="168" height="28" rx="10" fill="{WHITE}" stroke="#E3E5E9"/>
+  <text x="26" y="126" font-size="11.5" font-weight="600" fill="{G1}">Rules</text><text x="170" y="126" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">always available</text>
+</g>''')
 
 # ---------------- WhisperBench ----------------
 segs = ["ur"] * 12 + ["en"] * 8 + ["ur"] * 6 + ["en"] * 10 + ["ur"] * 12
