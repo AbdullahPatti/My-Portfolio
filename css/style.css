@@ -531,3 +531,9 @@ b, strong.k { background: none; padding: 0; }
 .link:hover img { filter: invert(1) grayscale(1) brightness(2); }
 .more summary { background: var(--sun); border-color: var(--sun); box-shadow: 0 8px 18px -10px rgba(138,95,0,.6); }
 .more summary:hover { background: #FFD24F; box-shadow: 0 12px 22px -10px rgba(138,95,0,.6); }
+
+/* Portrait panel inside the dark quote tile */
+.widgets .widget--wide { display: grid; grid-template-columns: 132px 1fr; align-items: stretch; gap: 20px; padding: 10px 22px 10px 10px; }
+.avatar { width: 100%; height: 100%; min-height: 150px; border-radius: 18px; object-fit: cover; object-position: 50% 30%; box-shadow: none; filter: saturate(.85) contrast(1.03); }
+.widget--wide > div { align-content: center; padding: 10px 0; }
+@media (max-width: 420px) { .widgets .widget--wide { grid-template-columns: 96px 1fr; } .widget--wide p { font-size: 20px; } }

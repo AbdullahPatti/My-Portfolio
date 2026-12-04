@@ -199,16 +199,15 @@ svg("diligence", "The Diligence web app answering whether ENGRO is a good divide
 {SHADOW("dl-sh")}
 <rect width="640" height="400" fill="{CLOUD}"/>
 <g transform="translate(24 26)" filter="url(#dl-sh)">
-  <rect width="404" height="348" rx="16" fill="{WHITE}"/>
-  <path d="M0 16a16 16 0 0 1 16-16h372a16 16 0 0 1 16 16v14H0z" fill="#ECEEF1"/>
+  <rect width="372" height="348" rx="16" fill="{WHITE}"/>
+  <path d="M0 16a16 16 0 0 1 16-16h340a16 16 0 0 1 16 16v14H0z" fill="#ECEEF1"/>
   <circle cx="16" cy="15" r="4" fill="{RED}"/><circle cx="29" cy="15" r="4" fill="{SUN}"/><circle cx="42" cy="15" r="4" fill="#34C759"/>
-  <rect x="120" y="7" width="164" height="16" rx="8" fill="{WHITE}"/><text x="202" y="18.5" text-anchor="middle" class="m" font-size="8.5" fill="{MUTE}">diligence-amber.vercel.app</text>
+  <rect x="104" y="7" width="164" height="16" rx="8" fill="{WHITE}"/><text x="186" y="18.5" text-anchor="middle" class="m" font-size="8.5" fill="{MUTE}">diligence-amber.vercel.app</text>
   <text x="18" y="56" class="s" font-size="19" font-weight="700" fill="{G1}">Diligence</text><circle cx="112" cy="54" r="3.5" fill="{RED}"/>
-  <g font-size="10.5" fill="{G4}"><text x="210" y="54">Research</text><text x="264" y="54">Markets</text><text x="314" y="54">Compare</text></g>
-  <rect x="362" y="42" width="26" height="16" rx="8" fill="{G1}"/>
-  <line x1="0" y1="70" x2="404" y2="70" stroke="#ECEEF1"/>
-  <rect x="152" y="82" width="236" height="30" rx="15" fill="{G1}"/>
-  <text x="166" y="101" font-size="11.5" font-weight="600" fill="{WHITE}">Is ENGRO a good dividend stock?</text>
+  <g font-size="10.5" fill="{G4}"><text x="200" y="54">Research</text><text x="254" y="54">Markets</text><text x="304" y="54">Compare</text></g>
+    <line x1="0" y1="70" x2="372" y2="70" stroke="#ECEEF1"/>
+  <rect x="122" y="82" width="234" height="30" rx="15" fill="{G1}"/>
+  <text x="136" y="101" font-size="11.5" font-weight="600" fill="{WHITE}">Is ENGRO a good dividend stock?</text>
   <g class="m" font-size="8.5" fill="{G4}">
     <rect x="18" y="124" width="54" height="18" rx="9" fill="{CLOUD}"/><text x="45" y="136" text-anchor="middle">PLAN ✓</text>
     <rect x="78" y="124" width="76" height="18" rx="9" fill="{CLOUD}"/><text x="116" y="136" text-anchor="middle">RESEARCH ✓</text>
@@ -219,15 +218,15 @@ svg("diligence", "The Diligence web app answering whether ENGRO is a good divide
   <g transform="translate(0 176)">
     <defs><linearGradient id="dl-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SUN}" stop-opacity=".35"/><stop offset="1" stop-color="{SUN}" stop-opacity="0"/></linearGradient></defs>
     <polygon points="{area}" fill="url(#dl-a)"/><polyline points="{line}" fill="none" stroke="{G1}" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="388" y="12" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">1Y</text>
+    <text x="356" y="12" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">1Y</text>
   </g>
   <rect x="18" y="254" width="300" height="7" rx="3.5" fill="#E6E8EC"/><rect x="18" y="268" width="250" height="7" rx="3.5" fill="#E6E8EC"/>
-  <rect x="18" y="290" width="368" height="40" rx="12" fill="#E9F8EE"/>
+  <rect x="18" y="290" width="336" height="40" rx="12" fill="#E9F8EE"/>
   <path d="M32 310l4 4 8-8" stroke="#1F9D55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="52" y="308" font-size="11.5" font-weight="600" fill="#167A42">Every figure checked against PSX data</text>
   <text x="52" y="322" class="m" font-size="8.5" fill="#3F8F60">PRICE HISTORY · PAYOUTS · RESULTS</text>
 </g>
-<g transform="translate(400 46) rotate(2)" filter="url(#dl-sh)">
+<g transform="translate(408 40)" filter="url(#dl-sh)">
   <rect width="216" height="156" rx="20" fill="{G1}"/>
   <text x="18" y="30" class="m" font-size="9.5" fill="{SUN}" letter-spacing="1">DIVIDEND CALCULATOR</text>
   <text x="18" y="74" class="s" font-size="34" fill="{WHITE}">Rs 9,219</text>
@@ -236,15 +235,15 @@ svg("diligence", "The Diligence web app answering whether ENGRO is a good divide
   <text x="18" y="132" class="m" font-size="9.5" fill="{MUTE}">calc_dividend_income()</text>
   <rect x="150" y="120" width="48" height="18" rx="9" fill="{SUN}"/><text x="174" y="132.5" text-anchor="middle" class="m" font-size="8.5" font-weight="700" fill="{G1}">EXACT</text>
 </g>
-<g transform="translate(420 226)" filter="url(#dl-sh)">
-  <rect width="196" height="148" rx="20" fill="{WHITE}"/>
+<g transform="translate(408 214)" filter="url(#dl-sh)">
+  <rect width="216" height="148" rx="20" fill="{WHITE}"/>
   <text x="18" y="28" class="m" font-size="9.5" fill="{MUTE}" letter-spacing="1">BUILT TO STAY UP</text>
-  <rect x="14" y="40" width="168" height="28" rx="10" fill="{CLOUD}"/>
-  <text x="26" y="58" font-size="11.5" font-weight="600" fill="{MUTE}" text-decoration="line-through">Gemini</text><text x="170" y="58" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">down, skipped</text>
-  <rect x="14" y="74" width="168" height="28" rx="10" fill="{SUN}"/>
-  <text x="26" y="92" font-size="11.5" font-weight="700" fill="{G1}">Groq</text><text x="170" y="92" text-anchor="end" class="m" font-size="8.5" fill="{G1}">answering</text>
-  <rect x="14" y="108" width="168" height="28" rx="10" fill="{WHITE}" stroke="#E3E5E9"/>
-  <text x="26" y="126" font-size="11.5" font-weight="600" fill="{G1}">Rules</text><text x="170" y="126" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">always available</text>
+  <rect x="14" y="40" width="188" height="28" rx="10" fill="{CLOUD}"/>
+  <text x="26" y="58" font-size="11.5" font-weight="600" fill="{MUTE}" text-decoration="line-through">Gemini</text><text x="190" y="58" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">down, skipped</text>
+  <rect x="14" y="74" width="188" height="28" rx="10" fill="{SUN}"/>
+  <text x="26" y="92" font-size="11.5" font-weight="700" fill="{G1}">Groq</text><text x="190" y="92" text-anchor="end" class="m" font-size="8.5" fill="{G1}">answering</text>
+  <rect x="14" y="108" width="188" height="28" rx="10" fill="{WHITE}" stroke="#E3E5E9"/>
+  <text x="26" y="126" font-size="11.5" font-weight="600" fill="{G1}">Rules</text><text x="190" y="126" text-anchor="end" class="m" font-size="8.5" fill="{MUTE}">always available</text>
 </g>''')
 
 # ---------------- WhisperBench ----------------
