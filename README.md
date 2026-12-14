@@ -4,7 +4,7 @@ Plain HTML/CSS/JS. No framework, no dependencies. Open `index.html` or deploy th
 
 ## Structure
 - `index.html` — the built page (all content + inline SVG visuals)
-- `css/style.css` — design tokens (graphite / cloud white / sunshine yellow), Liquid-Glass nav and widgets
+- `css/style.css` — design tokens (midnight teal / soft pearl / sunshine yellow, coral and powder-blue accents), Liquid-Glass nav and widgets
 - `js/app.js` — nav, reveal-on-scroll, stacking cards for Research/Projects, contact form (Formspree)
 - `fonts/web/` — Gazpacho subset to woff2 (display serif). Body uses SF Pro on Apple devices, Inter elsewhere; Urdu uses Noto Nastaliq Urdu.
 - `assets/logos/` — local brand logos (no CDN at runtime); `assets/orgs/` — QuickFuel, Optimus Automate, PACT logos
